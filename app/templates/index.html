@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dokument anonymisieren{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Dokument anonymisieren</h1>
+    <p class="subtitle">Lädt PDF- oder TXT-Dateien hoch und ersetzt personenbezogene Daten durch Platzhalter.</p>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/ui/upload" enctype="multipart/form-data">
+        <div class="field">
+            <label for="file">Datei (PDF oder TXT, max. {{ max_file_size_mb }} MB)</label>
+            <div class="file-input-wrapper">
+                <input type="file" id="file" name="file" accept=".pdf,.txt" required>
+                <span class="file-label" id="file-label">Keine Datei ausgewählt</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="lang">Sprache</label>
+            <select id="lang" name="lang">
+                {% for l in languages %}
+                <option value="{{ l }}" {% if l == "de" %}selected{% endif %}>
+                    {{ "Deutsch" if l == "de" else "Englisch" if l == "en" else l.upper() }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Anonymisieren</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("file").addEventListener("change", function () {
+    const label = document.getElementById("file-label");
+    label.textContent = this.files.length ? this.files[0].name : "Keine Datei ausgewählt";
+});
+</script>
+{% endblock %}

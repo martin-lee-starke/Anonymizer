@@ -1,0 +1,9 @@
+presidio-analyzer
+presidio-anonymizer
+pymupdf
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+pydantic-settings
+httpx

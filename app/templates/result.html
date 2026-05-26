@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Ergebnis – {{ filename }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Anonymisierung abgeschlossen</h1>
+    <p class="subtitle">Datei: <strong>{{ filename }}</strong></p>
+
+    <div class="stats">
+        <h2>Gefundene Entitäten</h2>
+        {% if stats.total_spans == 0 %}
+        <p>Keine personenbezogenen Daten gefunden.</p>
+        {% else %}
+        <p>Gesamt: <strong>{{ stats.total_spans }}</strong></p>
+        <table>
+            <thead>
+                <tr><th>Typ</th><th>Anzahl</th></tr>
+            </thead>
+            <tbody>
+                {% for entity_type, count in stats.by_type.items() %}
+                <tr><td>{{ entity_type }}</td><td>{{ count }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+
+    <div class="result-block">
+        <h2>Anonymisierter Text</h2>
+        <pre>{{ anonymized_text }}</pre>
+    </div>
+
+    <div class="actions">
+        <form method="post" action="/ui/download" style="display:inline">
+            <input type="hidden" name="filename" value="{{ filename }}">
+            <input type="hidden" name="text" value="{{ anonymized_text }}">
+            <button type="submit" class="btn-primary">Download als TXT</button>
+        </form>
+        <a class="btn-secondary" href="/ui">Neue Datei</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+services:
+  pii-redact:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=qwen3:30b
+      - PRESIDIO_SCORE_THRESHOLD=0.6
+      - SUPPORTED_LANGUAGES=["de","en"]
+      - MAX_FILE_SIZE_MB=20
